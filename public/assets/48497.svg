@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="15" height="48" viewBox="0 0 15 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Progress marker">
+<circle id="Marker" cx="7.5" cy="3.5" r="3.5" fill="#A36A13"/>
+<g id="Connector">
+<rect width="1" height="35" transform="translate(7 11)" fill="#DFE5ED"/>
+</g>
+</g>
+</svg>

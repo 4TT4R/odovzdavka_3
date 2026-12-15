@@ -38,10 +38,17 @@
 }
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html,
   body,
   #root {
     width: 100%;
+    max-width: 100%;
     min-height: 100%;
   }
   body {
@@ -67,10 +74,15 @@
   }
 }
 
+p {
+  margin: 0;
+}
+
 .prototype-router {
+  width: 100%;
   min-width: 0;
   min-height: 100vh;
-  overflow-x: auto;
+  overflow-x: hidden;
 }
 
 .skip-link {
@@ -93,38 +105,261 @@
   cursor: pointer;
 }
 
+@media (min-width: 576px) and (max-width: 900px) {
+  [data-name="Dashboard"] {
+    width: 100% !important;
+    max-width: 100vw;
+  }
+
+  [data-name="Sidebar"] {
+    width: 180px !important;
+  }
+
+  [data-name="Main workspace"] {
+    width: calc(100% - 180px) !important;
+  }
+
+  [data-name="Topology workspace"],
+  [data-name="Topology and pending analysis"],
+  [data-name="Topology and recommendations"],
+  [data-name="Topology and risk analysis"] {
+    max-width: 100%;
+  }
+
+  [data-name="Network topology"] {
+    max-width: 100%;
+  }
+
+  [data-name="Topology canvas"] {
+    overflow-x: auto;
+  }
+}
+
 @media (max-width: 575.98px) {
-  .login-screen [data-name="Application header"] {
-    height: auto;
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .prototype-router {
+    overflow-x: hidden;
+  }
+
+  [data-name="Application header"] {
+    height: auto !important;
+    min-height: 56px;
+    gap: 8px;
+    padding: 10px 12px !important;
+  }
+
+  [data-name="Brand and workspace"] {
+    gap: 8px !important;
+  }
+
+  [data-name="Brand and workspace"] > [data-name="Divider"],
+  [data-name="Brand and workspace"] > p:nth-of-type(2),
+  [data-name="Brand and workspace"] > [data-name="chevron-down"],
+  [data-name="Global controls"] > p,
+  [data-name="Global controls"] > [data-name="Divider"],
+  [data-name="Global controls"] [data-name="User"] > p,
+  [data-name="Global controls"] [data-name="User"] > [data-name="chevron-down"] {
+    display: none;
+  }
+
+  [data-name="Global controls"] {
+    gap: 8px !important;
+  }
+
+  [data-name="Global controls"] [data-name="Avatar"] {
+    width: 30px !important;
+  }
+
+  [data-name="Odhlásiť sa"] {
+    width: 44px !important;
+    padding: 0 !important;
+    justify-content: center;
+  }
+
+  [data-name="Odhlásiť sa"] p {
+    width: 0;
+    overflow: hidden;
+  }
+
+  [data-name="Dashboard"] {
+    width: 100% !important;
+    height: auto !important;
+    min-height: calc(100vh - 56px);
+    flex-direction: column;
+    overflow: visible !important;
+  }
+
+  [data-name="Sidebar"] {
+    width: 100% !important;
+    height: auto !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid #dfe5ed;
+  }
+
+  [data-name="Sidebar"] [data-name="Navigation"] {
+    flex-direction: row;
+    gap: 6px !important;
+    padding: 8px 10px !important;
+  }
+
+  [data-name="Sidebar"] [data-name="Navigation"] > * {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  [data-name="Sidebar"] [data-name="Navigation"] p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  [data-name="Device section heading"],
+  [data-name="Device list"],
+  [data-name="Sidebar"] > [data-name="Divider"] {
+    display: none;
+  }
+
+  [data-name="Main workspace"] {
+    width: 100% !important;
+    height: auto !important;
+    min-height: calc(100vh - 112px);
+    gap: 14px !important;
+    padding: 16px 12px !important;
+    overflow: visible !important;
+  }
+
+  [data-name="Page heading"] {
+    height: auto !important;
     min-height: 64px;
+    align-items: flex-start;
+  }
+
+  [data-name="Title group"] {
+    min-width: 0;
+  }
+
+  [data-name="Title group"] > p {
+    max-width: 100%;
+    font-size: 21px !important;
+  }
+
+  [data-name="Page actions"] {
+    gap: 6px !important;
+  }
+
+  [data-name="Page actions"] [data-name="Action"] {
+    width: 36px !important;
+    padding: 0 !important;
+  }
+
+  [data-name="Page actions"] [data-name="Action"] p {
+    display: none;
+  }
+
+  [data-name="Topology workspace"],
+  [data-name="Topology and pending analysis"],
+  [data-name="Topology and recommendations"],
+  [data-name="Topology and risk analysis"] {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0;
+    flex-direction: column;
     gap: 12px;
-    padding: 14px 16px;
+    overflow: visible !important;
+  }
+
+  [data-name="Network topology"],
+  [data-name="Topology toolbar"],
+  [data-name="Topology canvas"] {
+    width: 100% !important;
+  }
+
+  [data-name="Network topology"] {
+    height: 420px !important;
+    flex: none !important;
+  }
+
+  [data-name="Topology canvas"] {
+    height: 366px !important;
+    max-width: 100% !important;
+    overflow-x: auto;
+  }
+
+  [data-name="Topology toolbar"] {
+    padding: 0 12px !important;
+  }
+
+  [data-name="Topology toolbar"] [data-name="Map tools"] {
+    gap: 8px !important;
+  }
+
+  [data-name="Topology toolbar"] [data-name="Map tools"] [data-name="Divider"],
+  [data-name="Topology toolbar"] [data-name="Map tools"] p {
+    display: none;
+  }
+
+  [data-name="Device workspace"],
+  [data-name="Security workspace"] {
+    width: 100% !important;
+    height: auto !important;
+    padding: 16px 12px !important;
+    flex-direction: column;
+    overflow: visible !important;
+  }
+
+  [data-name="Device workspace"] > *,
+  [data-name="Security workspace"] > * {
+    width: 100% !important;
+  }
+
+  [data-name="Workspace footer"] {
+    width: 100% !important;
+  }
+
+  [data-name="Pagination"] {
+    width: 100% !important;
+  }
+
+  [data-name="Sign-in area"] {
+    height: auto !important;
+    min-height: calc(100vh - 120px);
+    padding: 24px 16px;
+  }
+
+  [data-name="Sign-in card"],
+  [data-name="Welcome"],
+  [data-name="Selected role"],
+  [data-name="Account details"],
+  [data-name="Pracovný e-mail"],
+  [data-name="Heslo"],
+  [data-name="Pracovný e-mail input"],
+  [data-name="Heslo input"],
+  [data-name="Prihlásiť sa"],
+  [data-name="Prototype account note"] {
+    width: 100% !important;
+  }
+
+  [data-name="Sign-in card"] {
+    max-width: 480px;
+    padding: 24px 20px !important;
+  }
+
+  [data-name="Sign-in footer"] {
+    padding: 16px;
+  }
+
+  .login-screen [data-name="Application header"] {
+    min-height: 56px;
+    padding: 10px 12px !important;
   }
 
   .login-screen [data-name="Application header"] > p {
     display: none;
-  }
-
-  .login-screen [data-name="Sign-in area"] {
-    height: auto;
-    min-height: calc(100vh - 128px);
-    padding: 24px 16px;
-  }
-
-  .login-screen [data-name="Sign-in card"],
-  .login-screen [data-name="Welcome"],
-  .login-screen [data-name="Selected role"],
-  .login-screen [data-name="Account details"],
-  .login-screen [data-name="Pracovný e-mail"],
-  .login-screen [data-name="Heslo"],
-  .login-screen [data-name="Pracovný e-mail input"],
-  .login-screen [data-name="Heslo input"],
-  .login-screen [data-name="Prihlásiť sa"],
-  .login-screen [data-name="Prototype account note"] {
-    width: 100%;
-  }
-
-  .login-screen [data-name="Sign-in card"] {
-    padding: 24px 20px;
   }
 }

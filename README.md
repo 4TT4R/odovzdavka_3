@@ -6,9 +6,7 @@ Projekt vznikol podľa digitálneho prototypu vo Figma Design a je implementovan
 
 ## Videoprezentácia
 
-**Verejné video (YouTube – Unlisted): [DOPLNIŤ ODKAZ PRED ODOVZDANÍM]**
-
-Video musí mať najviac 3 minúty. Odporúčaná osnova je uvedená v sekcii [Osnova videoprezentácie](#osnova-videoprezentácie).
+**Verejné video (YouTube – Unlisted): https://youtu.be/hioY4akMEv0**
 
 ## Hlavný a neštandardný scenár
 
@@ -28,8 +26,6 @@ Navigácia je prototypová: používa hash adresy a lokálne simulované údaje.
 
 `#login`, `#overview`, `#monitor`, `#risk`, `#pending`, `#device`, `#logs`, `#security`, `#recommendations`, `#prediction`
 
-## Inštalácia a spustenie
-
 ### Požiadavky
 
 - Node.js 22
@@ -38,8 +34,8 @@ Navigácia je prototypová: používa hash adresy a lokálne simulované údaje.
 ### Lokálne spustenie
 
 ```bash
-git clone <URL-REPozitára>
-cd <NAZOV-PRIECINKA>
+git clone https://github.com/4TT4R/odovzdavka_3.git
+cd odovzdavka_3
 pnpm install
 pnpm dev
 ```
@@ -89,7 +85,6 @@ Obrazovky sú oddelené do modulov a centrálne spájané v `App.tsx`. Prechody 
 - viditeľné zvýraznenie fokusu a odkaz „Preskočiť na hlavný obsah“ podporujú ovládanie klávesnicou,
 - dekoratívne SVG obrázky majú prázdny alternatívny text, aby ich čítačka obrazovky neopakovala.
 
-## Reflexia
 
 ### Výsledok a najdôležitejšie zmeny oproti digitálnemu prototypu
 
@@ -109,44 +104,4 @@ V ďalšej iterácii by som otestoval hlavný a rizikový scenár s používate�
 
 ## Deklarácia použitia generatívnej AI
 
-Pri tvorbe projektu bola použitá generatívna AI, najmä Figma Make, na vytvorenie základnej štruktúry React aplikácie, prevod obrazoviek z návrhu, návrh komponentov a pomocné úpravy zdrojového kódu. AI bola použitá aj na kontrolu navigácie, responzivity, prístupnosti, dokumentácie a formuláciu pracovnej verzie reflexie. Výstupy boli priebežne skontrolované, upravené a overené autorom projektu. Autor zodpovedá za finálny obsah, funkčnosť a odovzdané riešenie.
-
-> Pred odovzdaním upravte deklaráciu tak, aby presne zodpovedala skutočnému použitiu AI a aktuálnym pravidlám predmetu.
-
-## Osnova videoprezentácie
-
-Odporúčaná dĺžka: **2:30 až 2:50**.
-
-| Čas       | Obsah                                                                                                           |
-| --------- | --------------------------------------------------------------------------------------------------------------- |
-| 0:00–0:15 | Predstavenie Netwatch a cieľa prototypu.                                                                        |
-| 0:15–0:35 | Prihlásenie ukážkovým účtom; stručne ukázať klávesový fokus.                                                    |
-| 0:35–1:15 | Hlavný scenár: prehľad siete → PC-02 → detail zariadenia → záznamy.                                             |
-| 1:15–1:50 | Problémový scenár: vysoké riziko alebo nedostatok údajov → odporúčania.                                         |
-| 1:50–2:15 | Predikcia vývoja a bezpečnostný prehľad.                                                                        |
-| 2:15–2:35 | Responzivita: zúžiť okno, ukázať mobilné prihlásenie a dostupnosť širokého dashboardu posunom.                  |
-| 2:35–2:50 | Krátka reflexia: pevný export bol problém; ďalší krok je natívne mobilné rozloženie a používateľské testovanie. |
-
-Pri nahrávaní nezobrazujte osobné údaje, notifikácie ani iný dôverný obsah. Video na YouTube nastavte ako **Unlisted** a jeho odkaz vložte do sekcie Videoprezentácia.
-
-## Kontrolný zoznam pred odovzdaním
-
-- [ ] Nahradiť zástupný odkaz na video verejnou YouTube adresou nastavenou ako Unlisted.
-- [ ] Nahradiť zástupné hodnoty v príkazoch `git clone` a `cd`.
-- [ ] Skontrolovať a prípadne personalizovať reflexiu a deklaráciu AI.
-- [ ] Overiť, že Git repozitár je dostupný na čítanie bez prihlásenia.
-- [ ] Overiť, že video je dostupné cez anonymné okno.
-- [ ] Spustiť `pnpm install` a `pnpm build` v čistej kópii repozitára.
-- [ ] Skontrolovať, že Git neobsahuje `node_modules/`, `dist/`, tajné údaje ani lokálne logy.
-
-## Nepovinné podklady
-
-- Figma Design: [DOPLNIŤ VEREJNÝ ODKAZ, AK HO CHCETE UVIESŤ]
-- FigJam a výsledky používateľského testovania: [DOPLNIŤ, AK SÚ K DISPOZÍCII]
-
-| Problém alebo zistenie                     | Vykonaná zmena                                  | Zdroj rozhodnutia            | Stav overenia     |
-| ------------------------------------------ | ----------------------------------------------- | ---------------------------- | ----------------- |
-| Pevná šírka prihlasovacej obrazovky        | Mobilné rozloženie formulára                    | Audit implementácie          | Implementované    |
-| Vizuálne prvky neboli dostupné klávesnicou | Doplnený fokus a ovládanie Enter/medzerníkom    | Zásady prístupnosti          | Implementované    |
-| Figma prototyp nemal priame URL obrazoviek | Hash navigácia                                  | Potreba prezentácie scenárov | Implementované    |
-| Široká topológia sa nezmestí na mobil      | Zachovaný prístup k dátam horizontálnym posunom | Technické obmedzenie exportu | Čiastočne overené |
+Pri tvorbe projektu bola použitá generatívna AI, najmä Figma Make, na vytvorenie základnej štruktúry React aplikácie, prevod obrazoviek z návrhu, návrh komponentov a pomocné úpravy zdrojového kódu. AI bola použitá aj na kontrolu navigácie, responzivity, prístupnosti, dokumentácie a formuláciu pracovnej verzie reflexie. Výstupy boli pri
